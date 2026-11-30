@@ -125,7 +125,7 @@ function render() {
     return matchCat && matchQ;
   });
   document.getElementById('count').textContent = filtered.length + ' termini' + (activeCat!=='all'?' · '+CATS[activeCat]?.label:'') + (q?' · ricerca: "'+q+'"':'');
-  if (!filtered.length) { grid.innerHTML=''; empty.style.display='block'; return; }
+  if (!filtered.length) { grid.replaceChildren(); empty.style.display='block'; return; }
   empty.style.display = 'none';
   grid.innerHTML = filtered.map(t => {
     const c = CATS[t.cat];

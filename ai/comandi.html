@@ -782,7 +782,7 @@ function applyFilters() {
   if (currentCat !== 'all' || currentAct !== 'all' || currentQ) {
     lbl.innerHTML = `<strong>${visible}</strong> comandi trovati`;
   } else {
-    lbl.innerHTML = '';
+    lbl.replaceChildren();
   }
 }
 
