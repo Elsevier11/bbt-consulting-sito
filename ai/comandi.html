@@ -165,9 +165,10 @@
     .search-wrap input{width:180px;}
   }
 </style>
+<link rel="stylesheet" href="mobile.css?v=20261130">
 <script>if(localStorage.getItem('ai-theme')==='light')document.documentElement.classList.add('light');</script>
 </head>
-<body>
+<body class="commands-page">
 <header class="header">
   <a href="home.html" style="font-size:13px;color:var(--text-muted);text-decoration:none;display:flex;align-items:center;gap:5px;transition:color .15s;" onmouseover="this.style.color='#818cf8'" onmouseout="this.style.color='var(--text-muted)'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Playbook</a>
   <div class="header-left">
@@ -177,7 +178,7 @@
     </div>
     <span class="slash-badge">/cmd</span>
   </div>
-  <div style="display:flex;align-items:center;gap:10px;">
+  <div class="header-actions" style="display:flex;align-items:center;gap:10px;">
     <button class="theme-btn" onclick="toggleTheme()" title="Cambia tema"><svg class="ico-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><svg class="ico-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
     <div class="search-wrap">
       <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
@@ -215,7 +216,7 @@
     </button>
 
     <div class="sidebar-divider"></div>
-    <div class="sidebar-label">Azione</div>
+    <div class="sidebar-label action-label">Azione</div>
     <button class="act-btn active" onclick="filterAction('all',this)" id="ab-all">
       <span class="act-dot" style="background:#6366f1"></span> Tutte
     </button>
@@ -284,12 +285,12 @@ Quando scrivo /hook [argomento], scrivi 3 aperture ad alto impatto per post/emai
 
     <!-- CHIPS (visibili nel main) -->
     <div class="chips-bar" id="chips-bar">
-      <span class="chip chip-all active" onclick="filterAction('all',null)">Tutte le azioni</span>
-      <span class="chip chip-crea" onclick="filterAction('crea',null)">🟢 Creare</span>
-      <span class="chip chip-trasforma" onclick="filterAction('trasforma',null)">🔵 Trasformare</span>
-      <span class="chip chip-analizza" onclick="filterAction('analizza',null)">🟡 Analizzare</span>
-      <span class="chip chip-pianifica" onclick="filterAction('pianifica',null)">🟣 Pianificare</span>
-      <span class="chip chip-struttura" onclick="filterAction('struttura',null)">🩷 Strutturare</span>
+      <button type="button" class="chip chip-all active" onclick="filterAction('all',null)">Tutte le azioni</button>
+      <button type="button" class="chip chip-crea" onclick="filterAction('crea',null)">🟢 Creare</button>
+      <button type="button" class="chip chip-trasforma" onclick="filterAction('trasforma',null)">🔵 Trasformare</button>
+      <button type="button" class="chip chip-analizza" onclick="filterAction('analizza',null)">🟡 Analizzare</button>
+      <button type="button" class="chip chip-pianifica" onclick="filterAction('pianifica',null)">🟣 Pianificare</button>
+      <button type="button" class="chip chip-struttura" onclick="filterAction('struttura',null)">🩷 Strutturare</button>
     </div>
 
     <!-- RESULT LABEL -->

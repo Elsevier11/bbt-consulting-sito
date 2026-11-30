@@ -1,0 +1,79 @@
+/* Adattamento condiviso delle librerie AI, senza cambiare il layout desktop. */
+@media (max-width: 768px) {
+  .header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 44px;
+    gap: 10px;
+    padding: 12px 16px;
+    position: static;
+  }
+  .header > a { min-height: 44px; font-size: 14px !important; }
+  .header-left { min-width: 0; gap: 8px; }
+  .header-left > img, .ai-badge, .slash-badge, .header h1 span { display: none; }
+  .header h1 { font-size: 16px; line-height: 1.4; }
+  .header-actions { display: contents !important; }
+  .header-actions .theme-btn { grid-column: 3; grid-row: 1; width: 44px; height: 44px; }
+  .search-wrap { grid-column: 1 / -1; min-width: 0; }
+  .search-wrap input { width: 100%; min-height: 44px; font-size: 16px; }
+
+  .layout { display: block; min-height: 0; }
+  .sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 16px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    overflow: visible;
+  }
+  .sidebar-label { grid-column: 1 / -1; padding: 0; font-size: 14px; }
+  .dept-btn { min-width: 0; min-height: 44px; gap: 6px; padding: 8px; font-size: 14px; }
+  .dept-btn .count { font-size: 14px; }
+  .dept-icon { flex-shrink: 0; }
+  .commands-page .sidebar-divider,
+  .commands-page .action-label,
+  .commands-page .act-btn { display: none; }
+
+  .main { width: 100%; min-width: 0; padding: 20px 16px; overflow: visible; }
+  .agents-grid, .cmd-grid, .platform-grid, .steps { grid-template-columns: minmax(0, 1fr); }
+  .agent-body { display: block; }
+  .agent-body-left { border-right: 0; border-bottom: 1px solid var(--border); }
+  .agent-body-left, .agent-body-right, .agent-head { padding: 16px; }
+  .agent-head { flex-direction: column; }
+  .agent-badges { align-items: flex-start; max-width: 100%; }
+  .compat-row { flex-wrap: wrap; }
+  .agent-desc { padding: 0 0 16px; font-size: 16px; }
+  .agent-tagline, .starter-text, .platform-steps li, .step-desc, .cmd-desc {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .agent-name { font-size: 20px; }
+  .starters-label, .guide-subtitle, .platform-name, .step-title,
+  .step-num, .result-label, .dept-separator, .pilot-note { font-size: 14px; }
+  .compat-badge, .size-badge, .cmd-tag { font-size: 12px; }
+  .prompt-box, .code-block {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .starter-item { min-height: 44px; align-items: flex-start; }
+  .starter-copy { opacity: 1; }
+  .prompt-static-label { flex-wrap: wrap; gap: 8px; }
+  .copy-btn { min-width: 44px; min-height: 44px; font-size: 14px; }
+  .guide-toggle-btn { padding: 16px; gap: 8px; }
+  .guide-toggle-left, .guide-left { min-width: 0; gap: 8px; }
+  .guide-body { padding: 0 16px 16px; }
+  .guide-chevron, .guide-icon { flex-shrink: 0; }
+  .cmd-name { font-size: 16px; overflow-wrap: anywhere; }
+  .chip { min-height: 44px; font-family: inherit; font-size: 14px; }
+  .chips-bar { gap: 8px; }
+  button:focus-visible, .starter-item:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}

@@ -36,12 +36,12 @@
 
     var host = document.createElement("div");
     host.id = "giulia-widget";
-    host.style.cssText = "position:fixed;right:0;bottom:0;z-index:2147483000;";
+    host.style.cssText = "display:block;";
     var root = host.attachShadow ? host.attachShadow({ mode: "open" }) : host;
     root.innerHTML =
       '<style>' +
-      ':host{all:initial}' +
-      '.g{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));' +
+      ':host{all:initial;display:block;height:0}' +
+      '.g{position:fixed;z-index:2147483000;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));' +
       'display:flex;align-items:center;gap:10px;padding:10px 18px 10px 10px;border:0;border-radius:999px;cursor:pointer;' +
       'background:' + tema.fondo + ';color:#fff;font:600 15px/1.2 ' + tema.font + ',system-ui,-apple-system,"Segoe UI",sans-serif;' +
       'box-shadow:0 10px 30px rgba(17,24,39,.28),0 0 0 1px rgba(255,255,255,.12) inset;' +
@@ -56,7 +56,7 @@
       '@keyframes onda{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.35);opacity:0}}' +
       '.t{display:flex;flex-direction:column;align-items:flex-start}' +
       '.t small{font-weight:500;font-size:12px;opacity:.85;margin-top:2px}' +
-      '@media (max-width:480px){.t small{display:none}.g{padding:8px 16px 8px 8px}}' +
+      '@media (max-width:480px){:host{height:calc(82px + env(safe-area-inset-bottom))}.t{display:none}.g{width:50px;height:50px;padding:8px}}' +
       '@media (prefers-reduced-motion:reduce){.g{transition:none}.ic::after{animation:none;opacity:0}}' +
       '@media print{.g{display:none}}' +
       '</style>' +
