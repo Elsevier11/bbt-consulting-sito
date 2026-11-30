@@ -71,9 +71,10 @@ html.light .output-box{background:#f0fdf4;border-color:#86efac;color:#166534;}
 html.light .b-upload{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8;}
 html.light .copy-btn{background:#fff;}
 </style>
+<link rel="stylesheet" href="bbt.css?v=20261130">
 <script>if(localStorage.getItem('ai-theme')==='light')document.documentElement.classList.add('light');</script>
 </head>
-<body>
+<body class="ai-article">
 <div class="header">
   <a href="home.html" style="font-size:13px;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:5px;transition:color .15s;" onmouseover="this.style.color='#818cf8'" onmouseout="this.style.color='var(--muted)'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Playbook</a>
   <div class="hbrand">
@@ -105,7 +106,7 @@ function buildSidebar(){
   const allBtn = document.createElement('button');
   allBtn.className = 'dept-btn active';
   allBtn.dataset.dept = 'all';
-  allBtn.innerHTML = `<span class="dept-icon">📋</span>Tutte<span class="dept-count">${RECIPES.length}</span>`;
+  allBtn.innerHTML = `<span class="dept-icon" aria-hidden="true">📋</span>Tutte<span class="dept-count">${RECIPES.length}</span>`;
   allBtn.onclick = () => showDept('all');
   nav.appendChild(allBtn);
   Object.entries(DEPT).forEach(([k,v]) => {
@@ -113,7 +114,7 @@ function buildSidebar(){
     if(!count) return;
     const b = document.createElement('button');
     b.className='dept-btn'; b.dataset.dept=k;
-    b.innerHTML=`<span class="dept-icon">${v.icon}</span>${k.charAt(0).toUpperCase()+k.slice(1)}<span class="dept-count">${count}</span>`;
+    b.innerHTML=`<span class="dept-icon" aria-hidden="true">${v.icon}</span>${k.charAt(0).toUpperCase()+k.slice(1)}<span class="dept-count">${count}</span>`;
     b.onclick=()=>showDept(k);
     nav.appendChild(b);
   });
@@ -186,7 +187,7 @@ function buildCard(r){
     </div>`;
   }).join('');
   const tools = r.strumenti.map(t=>`<span class="badge b-tool">${t}</span>`).join('');
-  const uploadBadge = r.upload?`<span class="badge b-upload">📎 upload file</span>`:'';
+  const uploadBadge = r.upload?`<span class="badge b-upload">Upload file</span>`:'';
   return `<div class="recipe-card" style="--rc:${dm.color}">
     <div class="recipe-head">
       <div style="flex:1">

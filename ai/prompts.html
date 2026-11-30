@@ -358,6 +358,8 @@
   html.light .sz-corporate{background:rgba(245,158,11,.15);color:#92400e;}
   html.light .sz-enterprise{background:rgba(139,92,246,.15);color:#5b21b6;}
 </style>
+<link rel="stylesheet" href="bbt.css?v=20261130">
+<link rel="stylesheet" href="mobile.css?v=20261130">
 <script>if(localStorage.getItem('ai-theme')==='light')document.documentElement.classList.add('light');</script>
 </head>
 <body>
@@ -368,7 +370,7 @@
     <img src="../Favicon/apple-touch-icon.png" alt="BBT" style="width:34px;height:34px;object-fit:contain;border-radius:6px;flex-shrink:0;">
     <h1>Libreria Prompt Copilot M365 <span>· 82 prompt · 8 reparti</span></h1>
   </div>
-  <div style="display:flex;align-items:center;gap:10px;">
+  <div class="header-actions" style="display:flex;align-items:center;gap:10px;">
     <button class="theme-btn" onclick="toggleTheme()" title="Cambia tema"><svg class="ico-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><svg class="ico-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
     <div class="search-wrap">
       <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
@@ -381,39 +383,39 @@
   <nav class="sidebar">
     <div class="sidebar-label">Reparti</div>
     <button class="dept-btn active" onclick="showDept('all', this)">
-      <span class="dept-icon">🗂️</span> Tutti i prompt
+      <span class="dept-icon" aria-hidden="true">🗂️</span> Tutti i prompt
       <span class="count">82</span>
     </button>
     <button class="dept-btn" onclick="showDept('vendite', this)">
-      <span class="dept-icon">📈</span> Vendite
+      <span class="dept-icon" aria-hidden="true">📈</span> Vendite
       <span class="count">12</span>
     </button>
     <button class="dept-btn" onclick="showDept('finance', this)">
-      <span class="dept-icon">💰</span> Finance
+      <span class="dept-icon" aria-hidden="true">💰</span> Finance
       <span class="count">10</span>
     </button>
     <button class="dept-btn" onclick="showDept('hr', this)">
-      <span class="dept-icon">👥</span> HR
+      <span class="dept-icon" aria-hidden="true">👥</span> HR
       <span class="count">10</span>
     </button>
     <button class="dept-btn" onclick="showDept('it', this)">
-      <span class="dept-icon">🖥️</span> IT Helpdesk
+      <span class="dept-icon" aria-hidden="true">🖥️</span> IT Helpdesk
       <span class="count">10</span>
     </button>
     <button class="dept-btn" onclick="showDept('marketing', this)">
-      <span class="dept-icon">📣</span> Marketing
+      <span class="dept-icon" aria-hidden="true">📣</span> Marketing
       <span class="count">10</span>
     </button>
     <button class="dept-btn" onclick="showDept('operations', this)">
-      <span class="dept-icon">⚙️</span> Operations
+      <span class="dept-icon" aria-hidden="true">⚙️</span> Operations
       <span class="count">10</span>
     </button>
     <button class="dept-btn" onclick="showDept('executive', this)">
-      <span class="dept-icon">🎯</span> Executive
+      <span class="dept-icon" aria-hidden="true">🎯</span> Executive
       <span class="count">10</span>
     </button>
     <button class="dept-btn" onclick="showDept('legal', this)">
-      <span class="dept-icon">⚖️</span> Legal
+      <span class="dept-icon" aria-hidden="true">⚖️</span> Legal
       <span class="count">10</span>
     </button>
   </nav>
@@ -450,7 +452,7 @@
     <!-- SEZIONE VENDITE -->
     <div id="section-vendite" class="dept-section">
       <div class="dept-header">
-        <h2>📈 Vendite</h2>
+        <h2>Vendite</h2>
         <p>Le vendite sono il ruolo con il maggior ritorno sull'investimento in Copilot: i risparmi di tempo sono concreti, i flussi di lavoro sono ripetitivi e i dati di input (CRM, email, calendario) risiedono nell'ecosistema Microsoft 365.</p>
         <div class="dept-meta"><span>12 prompt</span><span>M365 Chat</span><span>Word</span><span>Excel</span><span>Outlook</span><span>PowerPoint</span><span>Teams</span></div>
       </div>
@@ -460,7 +462,7 @@
     <!-- SEZIONE FINANCE -->
     <div id="section-finance" class="dept-section">
       <div class="dept-header">
-        <h2>💰 Finance</h2>
+        <h2>Finance</h2>
         <p>Finance è il secondo ruolo per ritorno sull'investimento in Copilot: alto volume di analisi ripetitive, molti commenti non strutturati e la maggior parte dei dati vive in Excel e SharePoint.</p>
         <div class="dept-meta"><span>10 prompt</span><span>Excel</span><span>Word</span><span>Outlook</span><span>M365 Chat</span></div>
       </div>
@@ -470,7 +472,7 @@
     <!-- SEZIONE HR -->
     <div id="section-hr" class="dept-section">
       <div class="dept-header">
-        <h2>👥 HR</h2>
+        <h2>HR</h2>
         <p>Copilot accelera il lavoro di redazione che richiede conoscenze di base approfondite, ma non sostituisce il giudizio HR. I prompt seguenti presuppongono che un professionista HR senior riveda sempre l'output.</p>
         <div class="dept-meta"><span>10 prompt</span><span>Word</span><span>M365 Chat</span><span>Outlook</span></div>
       </div>
@@ -480,7 +482,7 @@
     <!-- SEZIONE IT -->
     <div id="section-it" class="dept-section">
       <div class="dept-header">
-        <h2>🖥️ IT Helpdesk</h2>
+        <h2>IT Helpdesk</h2>
         <p>Copilot riduce il lavoro amministrativo e accelera le analisi più complesse. I prompt presuppongono che l'analista IT mantenga sempre la responsabilità della decisione tecnica.</p>
         <div class="dept-meta"><span>10 prompt</span><span>M365 Chat</span><span>Word</span><span>Outlook</span><span>Excel</span></div>
       </div>
@@ -490,7 +492,7 @@
     <!-- SEZIONE MARKETING -->
     <div id="section-marketing" class="dept-section">
       <div class="dept-header">
-        <h2>📣 Marketing</h2>
+        <h2>Marketing</h2>
         <p>Il marketing beneficia di Copilot in due modi: accelerazione della redazione (brief, post, articoli, deck) e accelerazione dell'analisi (performance campagna, ricerca audience, analisi della concorrenza).</p>
         <div class="dept-meta"><span>10 prompt</span><span>Word</span><span>M365 Chat</span><span>Outlook</span><span>Excel</span></div>
       </div>
@@ -500,7 +502,7 @@
     <!-- SEZIONE OPERATIONS -->
     <div id="section-operations" class="dept-section">
       <div class="dept-header">
-        <h2>⚙️ Operations</h2>
+        <h2>Operations</h2>
         <p>I ruoli operativi hanno in comune un elevato volume di documentazione, comunicazioni e lavoro sui processi. Copilot elimina l'amministrativo affinché i responsabili possano concentrarsi sulle decisioni operative.</p>
         <div class="dept-meta"><span>10 prompt</span><span>Word</span><span>Outlook</span><span>PowerPoint</span><span>M365 Chat</span><span>Excel</span></div>
       </div>
@@ -510,7 +512,7 @@
     <!-- SEZIONE EXECUTIVE -->
     <div id="section-executive" class="dept-section">
       <div class="dept-header">
-        <h2>🎯 Executive</h2>
+        <h2>Executive</h2>
         <p>L'utilizzo di Copilot da parte degli executive ha il rendimento orario più elevato: meno ore, ma ciascuna è la più costosa dell'organizzazione. I prompt sono testati su CEO e senior executive di aziende di medie e grandi dimensioni.</p>
         <div class="dept-meta"><span>10 prompt</span><span>Word</span><span>Outlook</span><span>M365 Chat</span><span>Teams</span></div>
       </div>
@@ -520,7 +522,7 @@
     <!-- SEZIONE LEGAL -->
     <div id="section-legal" class="dept-section">
       <div class="dept-header">
-        <h2>⚖️ Legal</h2>
+        <h2>Legal</h2>
         <p>I team legali che usano Copilot devono mantenere la massima disciplina nella verifica: ogni output è una bozza, non un parere. Con questa disciplina, Copilot accelera il lavoro routinario. I prompt presuppongono che un avvocato qualificato riveda tutto prima che esca dal team.</p>
         <div class="dept-meta"><span>10 prompt</span><span>Word</span><span>M365 Chat</span><span>Outlook</span></div>
       </div>
@@ -918,8 +920,8 @@ function renderGrids() {
   });
   const allContainer = document.getElementById('all-cards');
   const labels = {
-    vendite:'\u{1F4C8} Vendite', finance:'\u{1F4B0} Finance', hr:'\u{1F465} HR', it:'\u{1F5A5}️ IT Helpdesk',
-    marketing:'\u{1F4E3} Marketing', operations:'⚙️ Operations', executive:'\u{1F3AF} Executive', legal:'⚖️ Legal'
+    vendite:'Vendite', finance:'Finance', hr:'HR', it:'IT Helpdesk',
+    marketing:'Marketing', operations:'Operations', executive:'Executive', legal:'Legal'
   };
   allContainer.innerHTML = depts.map(d => {
     const cards = PROMPTS.filter(p=>p.dept===d).map(buildCard).join('');

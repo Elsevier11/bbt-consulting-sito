@@ -20,7 +20,7 @@ a{text-decoration:none;color:inherit;}
 .hbadge{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
 /* TABS */
 .tabs-bar{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 28px;display:flex;gap:0;}
-.tab{padding:14px 22px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;}
+.tab{padding:14px 22px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:color .15s,background-color .15s,border-color .15s,opacity .15s;}
 .tab:hover{color:var(--text);}
 .tab.active{color:#a5b4fc;border-bottom-color:#6366f1;}
 .tab-content{display:none;}
@@ -60,7 +60,7 @@ ul.clean.green li::before{content:"✓";color:#10b981;}
 .checklist-head{padding:14px 18px;background:var(--bg3);font-size:13px;font-weight:700;color:#a5b4fc;border-bottom:1px solid var(--border);}
 .checklist-item{padding:12px 18px;border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:flex-start;font-size:13px;color:#cbd5e1;line-height:1.5;}
 .checklist-item:last-child{border-bottom:none;}
-.check{width:18px;height:18px;border:1.5px solid var(--border);border-radius:4px;flex-shrink:0;margin-top:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.check{width:18px;height:18px;border:1.5px solid var(--border);border-radius:4px;flex-shrink:0;margin-top:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:color .15s,background-color .15s,border-color .15s,opacity .15s;}
 .check.done{background:#6366f1;border-color:#6366f1;}
 .check.done::after{content:"✓";color:#fff;font-size:10px;font-weight:700;}
 /* MATURITY */
@@ -102,9 +102,10 @@ html.light .alert-warn{background:#fffbeb;border-color:#fde68a;color:#92400e;}
 html.light .alert-ok{background:#f0fdf4;border-color:#bbf7d0;color:#166534;}
 html.light .alert-info{background:#eff6ff;border-color:#bfdbfe;color:#1e40af;}
 </style>
+<link rel="stylesheet" href="bbt.css?v=20261130">
 <script>if(localStorage.getItem('ai-theme')==='light')document.documentElement.classList.add('light');</script>
 </head>
-<body>
+<body class="ai-article">
 <div class="header">
   <a href="home.html" style="font-size:13px;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:5px;transition:color .15s;" onmouseover="this.style.color='#818cf8'" onmouseout="this.style.color='var(--muted)'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Playbook</a>
   <div class="hbrand">
@@ -115,8 +116,8 @@ html.light .alert-info{background:#eff6ff;border-color:#bfdbfe;color:#1e40af;}
 </div>
 
 <div class="tabs-bar">
-  <div class="tab active" data-tab="responsabile">⚖️ Uso responsabile</div>
-  <div class="tab" data-tab="roadmap">🗺️ Roadmap di adozione</div>
+  <div class="tab active" data-tab="responsabile">Uso responsabile</div>
+  <div class="tab" data-tab="roadmap">Roadmap di adozione</div>
 </div>
 
 <!-- TAB 1: USO RESPONSABILE -->
@@ -125,7 +126,7 @@ html.light .alert-info{background:#eff6ff;border-color:#bfdbfe;color:#1e40af;}
   <div class="page-title">Uso responsabile dell'AI</div>
   <p class="page-intro">L'AI generativa è uno strumento potente e, come ogni strumento, richiede consapevolezza dei rischi. Questa guida raccoglie le regole pratiche per usare LLM e agenti AI in modo efficace e sicuro in contesto aziendale.</p>
 
-  <h2>🔴 Cosa non condividere mai con un LLM</h2>
+  <h2>Cosa non condividere mai con un LLM</h2>
   <p>Ogni testo inviato a un modello AI transita e viene elaborato sui server dell'azienda fornitrice. Alcune piattaforme usano le conversazioni per addestrare futuri modelli (salvo opt-out). Regola fondamentale: tratta un LLM come tratteresti una email inviata a un indirizzo esterno.</p>
 
   <div class="alert alert-danger">
@@ -154,17 +155,17 @@ html.light .alert-info{background:#eff6ff;border-color:#bfdbfe;color:#1e40af;}
 
   <hr class="divider">
 
-  <h2>🧠 Gestire le allucinazioni</h2>
+  <h2>Gestire le allucinazioni</h2>
   <p>Un LLM produce testo statisticamente plausibile, non necessariamente vero. Può citare normative inesistenti, inventare referenze bibliografiche o confondere dati. Questo non è un bug ma una caratteristica strutturale dei modelli probabilistici.</p>
 
   <div class="cards-2">
     <div class="card">
-      <div class="card-icon">🔍</div>
+      <div class="card-icon" aria-hidden="true">🔍</div>
       <div class="card-title">Quando il rischio è alto</div>
       <div class="card-body">Dati numerici precisi · Citazioni di leggi e normative · Date e nomi propri · Statistiche di mercato · Informazioni recenti (post data cutoff) · Informazioni specifiche di un settore di nicchia</div>
     </div>
     <div class="card">
-      <div class="card-icon">🛡️</div>
+      <div class="card-icon" aria-hidden="true">🛡️</div>
       <div class="card-title">Come mitigare</div>
       <div class="card-body">Fornisci tu i dati e chiedi al modello di elaborarli · Usa RAG o Perplexity per dati aggiornati · Chiedi "Sei sicuro di questo? Indica se non lo sai" · Verifica sempre su fonti primarie prima di usare dati critici</div>
     </div>
@@ -180,7 +181,7 @@ html.light .alert-info{background:#eff6ff;border-color:#bfdbfe;color:#1e40af;}
 
   <hr class="divider">
 
-  <h2>🔒 GDPR e privacy: gli aspetti pratici</h2>
+  <h2>GDPR e privacy: gli aspetti pratici</h2>
 
   <ul class="clean">
     <li>Verifica se la piattaforma AI che usi ha il Data Processing Agreement (DPA) — necessario per le aziende UE che trattano dati personali.</li>
@@ -192,7 +193,7 @@ html.light .alert-info{background:#eff6ff;border-color:#bfdbfe;color:#1e40af;}
 
   <hr class="divider">
 
-  <h2>📋 Checklist per l'uso responsabile in azienda</h2>
+  <h2>Checklist per l'uso responsabile in azienda</h2>
   <p>Usa questa checklist prima di avviare un progetto che prevede l'integrazione di AI in processi aziendali.</p>
 
   <div class="checklist">
@@ -208,22 +209,22 @@ html.light .alert-info{background:#eff6ff;border-color:#bfdbfe;color:#1e40af;}
 
   <hr class="divider">
 
-  <h2>⚡ Livelli di autonomia: una guida pratica</h2>
+  <h2>Livelli di autonomia: una guida pratica</h2>
   <p>Non tutte le attività si prestano allo stesso livello di autonomia AI. Una delle decisioni più importanti nella governance è scegliere quanto lasciare decidere all'AI e quando richiedere supervisione umana.</p>
 
   <div class="cards-3">
     <div class="card">
-      <div class="card-icon">🤝</div>
+      <div class="card-icon" aria-hidden="true">🤝</div>
       <div class="card-title">Copilot (suggerisce)</div>
       <div class="card-body">L'AI propone, l'umano decide e approva prima di ogni azione. Adatto per: comunicazioni verso clienti, decisioni su persone, approvazione di pagamenti, contenuti pubblici.</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔄</div>
+      <div class="card-icon" aria-hidden="true">🔄</div>
       <div class="card-title">Assistito (revisionato)</div>
       <div class="card-body">L'AI esegue, l'umano rivede il risultato prima che abbia effetto esterno. Adatto per: redazione di documenti interni, analisi dati, sintesi di meeting, classificazione di email.</div>
     </div>
     <div class="card">
-      <div class="card-icon">🤖</div>
+      <div class="card-icon" aria-hidden="true">🤖</div>
       <div class="card-title">Autonomo (monitorato)</div>
       <div class="card-body">L'AI esegue task ripetitivi e a basso rischio in modo autonomo, con log e supervisione periodica. Adatto per: tagging di documenti, routing di richieste, report automatici su dati strutturati.</div>
     </div>
@@ -238,7 +239,7 @@ html.light .alert-info{background:#eff6ff;border-color:#bfdbfe;color:#1e40af;}
   <div class="page-title">Roadmap di adozione AI</div>
   <p class="page-intro">Introdurre l'AI in azienda non è un evento ma un percorso. Questo framework guida l'organizzazione dalla prima sperimentazione individuale all'adozione sistematica, con una progressione realistica e misurabile.</p>
 
-  <h2>📊 Il modello di maturità AI</h2>
+  <h2>Il modello di maturità AI</h2>
   <p>Prima di pianificare il percorso, è utile capire a che livello si trova oggi l'organizzazione. Ogni livello ha caratteristiche distinctive e richiede interventi specifici.</p>
 
   <div class="maturity">
@@ -316,7 +317,7 @@ html.light .alert-info{background:#eff6ff;border-color:#bfdbfe;color:#1e40af;}
 
   <hr class="divider">
 
-  <h2>🗓️ Il percorso di adozione: 4 fasi</h2>
+  <h2>Il percorso di adozione: 4 fasi</h2>
   <p>Indipendentemente dal livello di maturità attuale, il percorso di adozione segue fasi che non si possono saltare. La velocità di transizione dipende dalle risorse e dalla cultura aziendale.</p>
 
   <div class="phases">
@@ -395,25 +396,25 @@ html.light .alert-info{background:#eff6ff;border-color:#bfdbfe;color:#1e40af;}
 
   <hr class="divider">
 
-  <h2>🎯 I fattori critici di successo</h2>
+  <h2>I fattori critici di successo</h2>
   <div class="cards-2">
     <div class="card">
-      <div class="card-icon">👆</div>
+      <div class="card-icon" aria-hidden="true">👆</div>
       <div class="card-title">Leadership visibile</div>
       <div class="card-body">L'adozione AI non può essere solo bottom-up. I manager devono usare gli strumenti, comunicare il valore e dare l'esempio. La cultura segue il comportamento della leadership, non le circolari.</div>
     </div>
     <div class="card">
-      <div class="card-icon">🏆</div>
+      <div class="card-icon" aria-hidden="true">🏆</div>
       <div class="card-title">Champion interni</div>
       <div class="card-body">Identificare 1–2 persone per team che siano entusiaste dell'AI e possano supportare i colleghi. I peer trainer sono più efficaci della formazione top-down per l'adozione operativa.</div>
     </div>
     <div class="card">
-      <div class="card-icon">📏</div>
+      <div class="card-icon" aria-hidden="true">📏</div>
       <div class="card-title">Misurare subito</div>
       <div class="card-body">Definire metriche di successo prima del pilota, non dopo. Anche semplici: ore risparmiate per task, qualità percepita dell'output, soddisfazione degli utenti. Senza dati non si difende l'investimento.</div>
     </div>
     <div class="card">
-      <div class="card-icon">🔄</div>
+      <div class="card-icon" aria-hidden="true">🔄</div>
       <div class="card-title">Iterare, non pianificare tutto</div>
       <div class="card-body">Il mercato AI evolve ogni trimestre. Un piano rigido a 2 anni è già obsoleto. Preferire sprint da 90 giorni con obiettivi concreti, revisione frequente e capacità di cambiare direzione rapidamente.</div>
     </div>

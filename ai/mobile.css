@@ -38,7 +38,7 @@
   .commands-page .act-btn { display: none; }
 
   .main { width: 100%; min-width: 0; padding: 20px 16px; overflow: visible; }
-  .agents-grid, .cmd-grid, .platform-grid, .steps { grid-template-columns: minmax(0, 1fr); }
+  .agents-grid, .cmd-grid, .prompt-grid, .platform-grid, .comp-grid, .steps { grid-template-columns: minmax(0, 1fr); }
   .agent-body { display: block; }
   .agent-body-left { border-right: 0; border-bottom: 1px solid var(--border); }
   .agent-body-left, .agent-body-right, .agent-head { padding: 16px; }

@@ -138,7 +138,7 @@
     .prompt-box::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:2px;}
   }
 
-  .copy-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text-muted);border-radius:5px;padding:6px 14px;font-size:11px;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px;}
+  .copy-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text-muted);border-radius:5px;padding:6px 14px;font-size:11px;cursor:pointer;transition:color .15s,background-color .15s,border-color .15s,opacity .15s;display:inline-flex;align-items:center;gap:5px;}
   .copy-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
   .copy-btn.copied{background:var(--green);border-color:var(--green);color:#fff;}
 
@@ -171,6 +171,7 @@
   html.light .compat-gemini{background:rgba(59,130,246,.15);color:#1d4ed8;}
   html.light .compat-upload{background:rgba(100,116,139,.1);color:#475569;}
 </style>
+<link rel="stylesheet" href="bbt.css?v=20261130">
 <link rel="stylesheet" href="mobile.css?v=20261130">
 <script>if(localStorage.getItem('ai-theme')==='light')document.documentElement.classList.add('light');</script>
 </head>
@@ -196,14 +197,14 @@
 <div class="layout">
   <aside class="sidebar">
     <div class="sidebar-label">Funzione</div>
-    <button class="dept-btn active" onclick="showDept('all',this)"><span class="dept-icon">🔍</span>Tutti<span class="count" id="cnt-all">10</span></button>
-    <button class="dept-btn" onclick="showDept('vendite',this)"><span class="dept-icon">📈</span>Vendite<span class="count" id="cnt-vendite">3</span></button>
-    <button class="dept-btn" onclick="showDept('hr',this)"><span class="dept-icon">👥</span>HR<span class="count" id="cnt-hr">2</span></button>
-    <button class="dept-btn" onclick="showDept('finance',this)"><span class="dept-icon">💰</span>Finance<span class="count" id="cnt-finance">1</span></button>
-    <button class="dept-btn" onclick="showDept('it',this)"><span class="dept-icon">🖥️</span>IT<span class="count" id="cnt-it">1</span></button>
-    <button class="dept-btn" onclick="showDept('marketing',this)"><span class="dept-icon">📣</span>Marketing<span class="count" id="cnt-marketing">1</span></button>
-    <button class="dept-btn" onclick="showDept('operations',this)"><span class="dept-icon">⚙️</span>Operations<span class="count" id="cnt-operations">1</span></button>
-    <button class="dept-btn" onclick="showDept('legal',this)"><span class="dept-icon">⚖️</span>Legal<span class="count" id="cnt-legal">1</span></button>
+    <button class="dept-btn active" onclick="showDept('all',this)"><span class="dept-icon" aria-hidden="true">🔍</span>Tutti<span class="count" id="cnt-all">10</span></button>
+    <button class="dept-btn" onclick="showDept('vendite',this)"><span class="dept-icon" aria-hidden="true">📈</span>Vendite<span class="count" id="cnt-vendite">3</span></button>
+    <button class="dept-btn" onclick="showDept('hr',this)"><span class="dept-icon" aria-hidden="true">👥</span>HR<span class="count" id="cnt-hr">2</span></button>
+    <button class="dept-btn" onclick="showDept('finance',this)"><span class="dept-icon" aria-hidden="true">💰</span>Finance<span class="count" id="cnt-finance">1</span></button>
+    <button class="dept-btn" onclick="showDept('it',this)"><span class="dept-icon" aria-hidden="true">🖥️</span>IT<span class="count" id="cnt-it">1</span></button>
+    <button class="dept-btn" onclick="showDept('marketing',this)"><span class="dept-icon" aria-hidden="true">📣</span>Marketing<span class="count" id="cnt-marketing">1</span></button>
+    <button class="dept-btn" onclick="showDept('operations',this)"><span class="dept-icon" aria-hidden="true">⚙️</span>Operations<span class="count" id="cnt-operations">1</span></button>
+    <button class="dept-btn" onclick="showDept('legal',this)"><span class="dept-icon" aria-hidden="true">⚖️</span>Legal<span class="count" id="cnt-legal">1</span></button>
   </aside>
 
   <main class="main">
@@ -212,7 +213,7 @@
     <div class="guide">
       <button class="guide-toggle-btn" onclick="toggleGuide()">
         <div class="guide-toggle-left">
-          <span class="guide-icon">⚡</span>
+          <span class="guide-icon" aria-hidden="true">⚡</span>
           <div>
             <div class="guide-title">Come attivare un agente su Claude, ChatGPT, Gemini e M365 Copilot</div>
             <div class="guide-subtitle">Clicca per vedere le istruzioni piattaforma per piattaforma</div>
@@ -294,31 +295,31 @@
 
     <!-- SEZIONI PER FUNZIONE -->
     <div class="dept-section" id="section-vendite">
-      <div class="dept-header"><h2>📈 Vendite</h2><p>Due agenti complementari: SalesPrep AI per la new business e la preparazione alle offerte, RinnovoCliente AI per la retention e la negoziazione dei contratti in scadenza. Dinamiche profondamente diverse, strumenti dedicati.</p></div>
+      <div class="dept-header"><h2>Vendite</h2><p>Due agenti complementari: SalesPrep AI per la new business e la preparazione alle offerte, RinnovoCliente AI per la retention e la negoziazione dei contratti in scadenza. Dinamiche profondamente diverse, strumenti dedicati.</p></div>
       <div class="agents-grid" id="grid-vendite"></div>
     </div>
     <div class="dept-section" id="section-hr">
-      <div class="dept-header"><h2>👥 HR</h2><p>ColloquioPrep AI prepara manager e HR alle conversazioni più delicate: selezione, feedback critico, piani di miglioramento. La differenza tra una conversazione ben condotta e una che degenera è spesso la preparazione.</p></div>
+      <div class="dept-header"><h2>HR</h2><p>ColloquioPrep AI prepara manager e HR alle conversazioni più delicate: selezione, feedback critico, piani di miglioramento. La differenza tra una conversazione ben condotta e una che degenera è spesso la preparazione.</p></div>
       <div class="agents-grid" id="grid-hr"></div>
     </div>
     <div class="dept-section" id="section-finance">
-      <div class="dept-header"><h2>💰 Finance</h2><p>FinancePitch AI prepara CFO e Finance Manager a difendere numeri e investimenti di fronte a pubblici esigenti. Trasforma una presentazione finanziaria in una conversazione strategica.</p></div>
+      <div class="dept-header"><h2>Finance</h2><p>FinancePitch AI prepara CFO e Finance Manager a difendere numeri e investimenti di fronte a pubblici esigenti. Trasforma una presentazione finanziaria in una conversazione strategica.</p></div>
       <div class="agents-grid" id="grid-finance"></div>
     </div>
     <div class="dept-section" id="section-it">
-      <div class="dept-header"><h2>🖥️ IT</h2><p>ProjectApproval AI risolve il problema più comune dell'IT: avere buone idee tecniche e non riuscire a farle approvare da un management che vede solo costi. Traduce tecnologia in valore di business.</p></div>
+      <div class="dept-header"><h2>IT</h2><p>ProjectApproval AI risolve il problema più comune dell'IT: avere buone idee tecniche e non riuscire a farle approvare da un management che vede solo costi. Traduce tecnologia in valore di business.</p></div>
       <div class="agents-grid" id="grid-it"></div>
     </div>
     <div class="dept-section" id="section-marketing">
-      <div class="dept-header"><h2>📣 Marketing</h2><p>PitchInterno AI prepara il marketing a difendere budget e campagne all'interno dell'azienda — spesso la sfida più dura. Ogni euro deve essere collegato a un risultato di business misurabile.</p></div>
+      <div class="dept-header"><h2>Marketing</h2><p>PitchInterno AI prepara il marketing a difendere budget e campagne all'interno dell'azienda — spesso la sfida più dura. Ogni euro deve essere collegato a un risultato di business misurabile.</p></div>
       <div class="agents-grid" id="grid-marketing"></div>
     </div>
     <div class="dept-section" id="section-operations">
-      <div class="dept-header"><h2>⚙️ Operations</h2><p>ChangePrep AI prepara la comunicazione dei cambiamenti organizzativi. La resistenza al cambiamento non si elimina, si anticipa e si gestisce. Flusso, script e simulazione con il profilo di resistenza più difficile.</p></div>
+      <div class="dept-header"><h2>Operations</h2><p>ChangePrep AI prepara la comunicazione dei cambiamenti organizzativi. La resistenza al cambiamento non si elimina, si anticipa e si gestisce. Flusso, script e simulazione con il profilo di resistenza più difficile.</p></div>
       <div class="agents-grid" id="grid-operations"></div>
     </div>
     <div class="dept-section" id="section-legal">
-      <div class="dept-header"><h2>⚖️ Legal</h2><p>NegoziazioneContratto AI prepara la negoziazione contrattuale con strategia, BATNA chiara e playbook delle tattiche avversarie. Supporto preparatorio: il testo finale va sempre validato da un legale.</p></div>
+      <div class="dept-header"><h2>Legal</h2><p>NegoziazioneContratto AI prepara la negoziazione contrattuale con strategia, BATNA chiara e playbook delle tattiche avversarie. Supporto preparatorio: il testo finale va sempre validato da un legale.</p></div>
       <div class="agents-grid" id="grid-legal"></div>
     </div>
 
@@ -341,7 +342,7 @@ function buildCard(a){
   const sizeLabel={pmi:'PMI',corporate:'Corporate',enterprise:'Enterprise'}[a.size]||'PMI';
   const sizeClass={pmi:'sz-pmi',corporate:'sz-corporate',enterprise:'sz-enterprise'}[a.size]||'sz-pmi';
   const compatHtml=a.compat.map(c=>`<span class="compat-badge compat-${c}">${c==='chatgpt'?'ChatGPT':c==='gemini'?'Gemini':'Claude'}</span>`).join('');
-  const uploadHtml=a.fileupload?`<span class="compat-badge compat-upload">📎 upload file</span>`:'';
+  const uploadHtml=a.fileupload?`<span class="compat-badge compat-upload">Upload file</span>`:'';
   const startersHtml=a.starters.map((s,i)=>`
     <div class="starter-item" onclick="copyStarter('${escAttr(s)}',this)" title="Clicca per copiare">
       <span class="starter-num">${i+1}</span>
@@ -385,7 +386,7 @@ function renderGrids(){
     const g=document.getElementById('grid-'+d);
     if(g) g.innerHTML=AGENTS.filter(a=>a.dept===d).map(buildCard).join('');
   });
-  const labels={vendite:'📈 Vendite',hr:'👥 HR',finance:'💰 Finance',it:'🖥️ IT',marketing:'📣 Marketing',operations:'⚙️ Operations',legal:'⚖️ Legal'};
+  const labels={vendite:'Vendite',hr:'HR',finance:'Finance',it:'IT',marketing:'Marketing',operations:'Operations',legal:'Legal'};
   document.getElementById('all-cards').innerHTML=depts.map(d=>{
     const cards=AGENTS.filter(a=>a.dept===d).map(buildCard).join('');
     if(!cards) return '';

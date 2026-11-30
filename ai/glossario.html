@@ -29,7 +29,7 @@ a{text-decoration:none;color:inherit;}
 #search:focus{border-color:#6366f1;}
 #search::placeholder{color:var(--muted);}
 .cat-filters{display:flex;gap:8px;flex-wrap:wrap;}
-.cf{padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--bg2);color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;}
+.cf{padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--bg2);color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;transition:color .15s,background-color .15s,border-color .15s,opacity .15s;}
 .cf:hover{border-color:#6366f1;color:#a5b4fc;}
 .cf.active{background:var(--cf-bg);border-color:var(--cf-col);color:#fff;}
 .grid{max-width:900px;margin:0 auto;padding:0 28px 48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
@@ -52,9 +52,10 @@ html.light{--bg:#f8fafc;--bg2:#ffffff;--bg3:#f1f5f9;--border:#e2e8f0;--text:#0f1
 html.light .def{color:#334155;}
 html.light #search{background:#fff;}
 </style>
+<link rel="stylesheet" href="bbt.css?v=20261130">
 <script>if(localStorage.getItem('ai-theme')==='light')document.documentElement.classList.add('light');</script>
 </head>
-<body>
+<body class="ai-article">
 <div class="header">
   <a href="home.html" style="font-size:13px;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:5px;transition:color .15s;" onmouseover="this.style.color='#818cf8'" onmouseout="this.style.color='var(--muted)'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Playbook</a>
   <div class="hbrand">

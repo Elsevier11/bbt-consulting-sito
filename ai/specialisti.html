@@ -128,7 +128,7 @@
     .prompt-box::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:2px;}
   }
 
-  .copy-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text-muted);border-radius:5px;padding:6px 14px;font-size:11px;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px;}
+  .copy-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text-muted);border-radius:5px;padding:6px 14px;font-size:11px;cursor:pointer;transition:color .15s,background-color .15s,border-color .15s,opacity .15s;display:inline-flex;align-items:center;gap:5px;}
   .copy-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
   .copy-btn.copied{background:var(--green);border-color:var(--green);color:#fff;}
 
@@ -161,6 +161,7 @@
   html.light .compat-source{background:rgba(100,116,139,.1);color:#475569;}
   html.light .pilot-note{background:rgba(245,158,11,.1);color:#92400e;}
 </style>
+<link rel="stylesheet" href="bbt.css?v=20261130">
 <link rel="stylesheet" href="mobile.css?v=20261130">
 <script>if(localStorage.getItem('ai-theme')==='light')document.documentElement.classList.add('light');</script>
 </head>
@@ -186,9 +187,9 @@
 <div class="layout">
   <aside class="sidebar">
     <div class="sidebar-label">Funzione</div>
-    <button class="dept-btn active" onclick="showDept('all',this)"><span class="dept-icon">🔍</span>Tutti<span class="count" id="cnt-all">19</span></button>
-    <button class="dept-btn" onclick="showDept('vendite',this)"><span class="dept-icon">📈</span>Vendite<span class="count" id="cnt-vendite">9</span></button>
-    <button class="dept-btn" onclick="showDept('marketing',this)"><span class="dept-icon">📣</span>Marketing<span class="count" id="cnt-marketing">10</span></button>
+    <button class="dept-btn active" onclick="showDept('all',this)"><span class="dept-icon" aria-hidden="true">🔍</span>Tutti<span class="count" id="cnt-all">19</span></button>
+    <button class="dept-btn" onclick="showDept('vendite',this)"><span class="dept-icon" aria-hidden="true">📈</span>Vendite<span class="count" id="cnt-vendite">9</span></button>
+    <button class="dept-btn" onclick="showDept('marketing',this)"><span class="dept-icon" aria-hidden="true">📣</span>Marketing<span class="count" id="cnt-marketing">10</span></button>
   </aside>
 
   <main class="main">
@@ -197,7 +198,7 @@
     <div class="guide">
       <button class="guide-toggle-btn" onclick="toggleGuide()">
         <div class="guide-toggle-left">
-          <span class="guide-icon">⚡</span>
+          <span class="guide-icon" aria-hidden="true">⚡</span>
           <div>
             <div class="guide-title">Come attivare uno specialista su Claude, ChatGPT, Gemini e M365 Copilot</div>
             <div class="guide-subtitle">Clicca per vedere le istruzioni piattaforma per piattaforma</div>
@@ -279,11 +280,11 @@
 
     <!-- SEZIONI PER FUNZIONE -->
     <div class="dept-section" id="section-vendite">
-      <div class="dept-header"><h2>📈 Vendite</h2><p>Nove specialisti che coprono l'intero ciclo commerciale B2B (vendita tra aziende): ricerca clienti basata su segnali, call di scoperta, qualificazione MEDDPICC, prevendita tecnica, proposte, previsione commerciale, gestione degli account esistenti, coaching dei venditori e costruzione dell'offerta a monte del funnel.</p></div>
+      <div class="dept-header"><h2>Vendite</h2><p>Nove specialisti che coprono l'intero ciclo commerciale B2B (vendita tra aziende): ricerca clienti basata su segnali, call di scoperta, qualificazione MEDDPICC, prevendita tecnica, proposte, previsione commerciale, gestione degli account esistenti, coaching dei venditori e costruzione dell'offerta a monte del funnel.</p></div>
       <div class="agents-grid" id="grid-vendite"></div>
     </div>
     <div class="dept-section" id="section-marketing">
-      <div class="dept-header"><h2>📣 Marketing</h2><p>Dieci specialisti tra strategia generalista (content, growth, SEO, ottimizzazione per i motori di ricerca, email) e presidio dei singoli canali: LinkedIn, X/Twitter, TikTok, Instagram e Reddit, ciascuno con le proprie meccaniche di algoritmo e di community.</p></div>
+      <div class="dept-header"><h2>Marketing</h2><p>Dieci specialisti tra strategia generalista (content, growth, SEO, ottimizzazione per i motori di ricerca, email) e presidio dei singoli canali: LinkedIn, X/Twitter, TikTok, Instagram e Reddit, ciascuno con le proprie meccaniche di algoritmo e di community.</p></div>
       <div class="agents-grid" id="grid-marketing"></div>
     </div>
 
@@ -711,7 +712,7 @@ function renderGrids(){
     const g=document.getElementById('grid-'+d);
     if(g) g.innerHTML=AGENTS.filter(a=>a.dept===d).map(buildCard).join('');
   });
-  const labels={vendite:'📈 Vendite',marketing:'📣 Marketing'};
+  const labels={vendite:'Vendite',marketing:'Marketing'};
   document.getElementById('all-cards').innerHTML=depts.map(d=>{
     const cards=AGENTS.filter(a=>a.dept===d).map(buildCard).join('');
     if(!cards) return '';

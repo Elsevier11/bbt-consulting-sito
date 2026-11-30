@@ -69,7 +69,7 @@
 
   /* ACTION CHIPS (sopra griglia) */
   .chips-bar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px;}
-  .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:all .15s;white-space:nowrap;}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:color .15s,background-color .15s,border-color .15s,opacity .15s;white-space:nowrap;}
   .chip-all{background:var(--bg3);color:var(--text-muted);border-color:var(--border);}
   .chip-all.active,.chip-all:hover{background:rgba(37,99,235,.15);color:#60a5fa;border-color:rgba(37,99,235,.3);}
   .chip-crea{background:rgba(16,185,129,.1);color:#6ee7b7;border-color:rgba(16,185,129,.2);}
@@ -165,6 +165,7 @@
     .search-wrap input{width:180px;}
   }
 </style>
+<link rel="stylesheet" href="bbt.css?v=20261130">
 <link rel="stylesheet" href="mobile.css?v=20261130">
 <script>if(localStorage.getItem('ai-theme')==='light')document.documentElement.classList.add('light');</script>
 </head>
@@ -191,27 +192,27 @@
   <aside class="sidebar">
     <div class="sidebar-label">Categoria</div>
     <button class="dept-btn active" onclick="showDept('all',this)" id="db-all">
-      <span class="dept-icon">⚡</span> Tutti
+      <span class="dept-icon" aria-hidden="true">⚡</span> Tutti
       <span class="count" id="cnt-all">430</span>
     </button>
     <button class="dept-btn" onclick="showDept('vis',this)" id="db-vis">
-      <span class="dept-icon">🔷</span> Pensiero Visivo
+      <span class="dept-icon" aria-hidden="true">🔷</span> Pensiero Visivo
       <span class="count" id="cnt-vis">85</span>
     </button>
     <button class="dept-btn" onclick="showDept('mkt',this)" id="db-mkt">
-      <span class="dept-icon">📣</span> Contenuti & Marketing
+      <span class="dept-icon" aria-hidden="true">📣</span> Contenuti & Marketing
       <span class="count" id="cnt-mkt">90</span>
     </button>
     <button class="dept-btn" onclick="showDept('scr',this)" id="db-scr">
-      <span class="dept-icon">✍️</span> Scrittura & Codice
+      <span class="dept-icon" aria-hidden="true">✍️</span> Scrittura & Codice
       <span class="count" id="cnt-scr">90</span>
     </button>
     <button class="dept-btn" onclick="showDept('str',this)" id="db-str">
-      <span class="dept-icon">🧠</span> Creatività & Strategia
+      <span class="dept-icon" aria-hidden="true">🧠</span> Creatività & Strategia
       <span class="count" id="cnt-str">85</span>
     </button>
     <button class="dept-btn" onclick="showDept('img',this)" id="db-img">
-      <span class="dept-icon">🎨</span> Immagini & Video
+      <span class="dept-icon" aria-hidden="true">🎨</span> Immagini & Video
       <span class="count" id="cnt-img">80</span>
     </button>
 
@@ -243,7 +244,7 @@
     <div class="guide">
       <button class="guide-toggle-btn" onclick="toggleGuide()">
         <div class="guide-left">
-          <span class="guide-icon">⚡</span>
+          <span class="guide-icon" aria-hidden="true">⚡</span>
           <div>
             <div class="guide-title">Come funzionano i comandi slash</div>
             <div class="guide-subtitle">Configura una volta, usa sempre — scorciatoie per qualsiasi AI</div>
@@ -286,11 +287,11 @@ Quando scrivo /hook [argomento], scrivi 3 aperture ad alto impatto per post/emai
     <!-- CHIPS (visibili nel main) -->
     <div class="chips-bar" id="chips-bar">
       <button type="button" class="chip chip-all active" onclick="filterAction('all',null)">Tutte le azioni</button>
-      <button type="button" class="chip chip-crea" onclick="filterAction('crea',null)">🟢 Creare</button>
-      <button type="button" class="chip chip-trasforma" onclick="filterAction('trasforma',null)">🔵 Trasformare</button>
-      <button type="button" class="chip chip-analizza" onclick="filterAction('analizza',null)">🟡 Analizzare</button>
-      <button type="button" class="chip chip-pianifica" onclick="filterAction('pianifica',null)">🟣 Pianificare</button>
-      <button type="button" class="chip chip-struttura" onclick="filterAction('struttura',null)">🩷 Strutturare</button>
+      <button type="button" class="chip chip-crea" onclick="filterAction('crea',null)">Creare</button>
+      <button type="button" class="chip chip-trasforma" onclick="filterAction('trasforma',null)">Trasformare</button>
+      <button type="button" class="chip chip-analizza" onclick="filterAction('analizza',null)">Analizzare</button>
+      <button type="button" class="chip chip-pianifica" onclick="filterAction('pianifica',null)">Pianificare</button>
+      <button type="button" class="chip chip-struttura" onclick="filterAction('struttura',null)">Strutturare</button>
     </div>
 
     <!-- RESULT LABEL -->

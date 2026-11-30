@@ -166,6 +166,8 @@
   .guide-list .warn { color: var(--orange); }
   .guide-list .bad { color: #f87171; }
 </style>
+<link rel="stylesheet" href="bbt.css?v=20261130">
+<link rel="stylesheet" href="mobile.css?v=20261130">
 <script>if(localStorage.getItem('ai-theme')==='light')document.documentElement.classList.add('light');</script>
 </head>
 <body>
@@ -178,7 +180,7 @@
     </div>
     <span class="cocv-badge">C · O · C · V</span>
   </div>
-  <div style="display:flex;align-items:center;gap:10px;">
+  <div class="header-actions" style="display:flex;align-items:center;gap:10px;">
     <button class="theme-btn" onclick="toggleTheme()" title="Cambia tema"><svg class="ico-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><svg class="ico-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
     <div class="search-wrap">
       <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
@@ -190,15 +192,15 @@
 <div class="layout">
   <aside class="sidebar">
     <div class="sidebar-label">Funzione</div>
-    <button class="dept-btn active" onclick="showDept('all',this)"><span class="dept-icon">🔍</span> Tutti<span class="count" id="cnt-all">43</span></button>
-    <button class="dept-btn" onclick="showDept('vendite',this)"><span class="dept-icon">📈</span> Vendite<span class="count" id="cnt-vendite">6</span></button>
-    <button class="dept-btn" onclick="showDept('finance',this)"><span class="dept-icon">💰</span> Finance<span class="count" id="cnt-finance">5</span></button>
-    <button class="dept-btn" onclick="showDept('hr',this)"><span class="dept-icon">👥</span> HR<span class="count" id="cnt-hr">6</span></button>
-    <button class="dept-btn" onclick="showDept('it',this)"><span class="dept-icon">🖥️</span> IT<span class="count" id="cnt-it">5</span></button>
-    <button class="dept-btn" onclick="showDept('marketing',this)"><span class="dept-icon">📣</span> Marketing<span class="count" id="cnt-marketing">6</span></button>
-    <button class="dept-btn" onclick="showDept('operations',this)"><span class="dept-icon">⚙️</span> Operations<span class="count" id="cnt-operations">5</span></button>
-    <button class="dept-btn" onclick="showDept('executive',this)"><span class="dept-icon">🎯</span> Executive<span class="count" id="cnt-executive">5</span></button>
-    <button class="dept-btn" onclick="showDept('legal',this)"><span class="dept-icon">⚖️</span> Legal<span class="count" id="cnt-legal">5</span></button>
+    <button class="dept-btn active" onclick="showDept('all',this)"><span class="dept-icon" aria-hidden="true">🔍</span> Tutti<span class="count" id="cnt-all">43</span></button>
+    <button class="dept-btn" onclick="showDept('vendite',this)"><span class="dept-icon" aria-hidden="true">📈</span> Vendite<span class="count" id="cnt-vendite">6</span></button>
+    <button class="dept-btn" onclick="showDept('finance',this)"><span class="dept-icon" aria-hidden="true">💰</span> Finance<span class="count" id="cnt-finance">5</span></button>
+    <button class="dept-btn" onclick="showDept('hr',this)"><span class="dept-icon" aria-hidden="true">👥</span> HR<span class="count" id="cnt-hr">6</span></button>
+    <button class="dept-btn" onclick="showDept('it',this)"><span class="dept-icon" aria-hidden="true">🖥️</span> IT<span class="count" id="cnt-it">5</span></button>
+    <button class="dept-btn" onclick="showDept('marketing',this)"><span class="dept-icon" aria-hidden="true">📣</span> Marketing<span class="count" id="cnt-marketing">6</span></button>
+    <button class="dept-btn" onclick="showDept('operations',this)"><span class="dept-icon" aria-hidden="true">⚙️</span> Operations<span class="count" id="cnt-operations">5</span></button>
+    <button class="dept-btn" onclick="showDept('executive',this)"><span class="dept-icon" aria-hidden="true">🎯</span> Executive<span class="count" id="cnt-executive">5</span></button>
+    <button class="dept-btn" onclick="showDept('legal',this)"><span class="dept-icon" aria-hidden="true">⚖️</span> Legal<span class="count" id="cnt-legal">5</span></button>
   </aside>
 
   <main class="main">
@@ -207,7 +209,7 @@
     <div class="guide">
       <button class="guide-toggle-btn" onclick="toggleGuide()">
         <div class="guide-toggle-left">
-          <span class="guide-icon">📖</span>
+          <span class="guide-icon" aria-hidden="true">📖</span>
           <div>
             <div class="guide-title">Il modello C·O·C·V — cos'è, perché funziona, come usarlo</div>
             <div class="guide-subtitle">Clicca per espandere la guida completa</div>
@@ -259,7 +261,7 @@
 
         <div class="guide-sections">
           <div class="guide-section">
-            <h3>✅ Buone pratiche</h3>
+            <h3>Buone pratiche</h3>
             <ul class="guide-list">
               <li><span class="li-icon ok">●</span><span>Usa la prima persona: «sono il CFO» funziona meglio di «un CFO»</span></li>
               <li><span class="li-icon ok">●</span><span>Specifica il pubblico nei Vincoli: cambia tutto se l'output è per il CdA o per un collega</span></li>
@@ -269,7 +271,7 @@
             </ul>
           </div>
           <div class="guide-section">
-            <h3>⚠️ Errori comuni</h3>
+            <h3>Errori comuni</h3>
             <ul class="guide-list">
               <li><span class="li-icon bad">●</span><span>Prompt senza contesto: «scrivi un'email di follow-up» è troppo vago</span></li>
               <li><span class="li-icon bad">●</span><span>Obiettivo generico: «voglio qualcosa di professionale» non aiuta il modello</span></li>
@@ -294,35 +296,35 @@
 
     <!-- SEZIONI PER DIPARTIMENTO -->
     <div class="dept-section" id="section-vendite">
-      <div class="dept-header"><h2>📈 Vendite</h2><p>I team commerciali B2B perdono tempo prezioso nella preparazione delle trattative, nella gestione delle obiezioni e nella stesura di proposte. Questi prompt coprono l'intero ciclo: dalla ricerca pre-call alla chiusura, dal follow-up post-demo all'analisi delle trattative vinte e perse.</p></div>
+      <div class="dept-header"><h2>Vendite</h2><p>I team commerciali B2B perdono tempo prezioso nella preparazione delle trattative, nella gestione delle obiezioni e nella stesura di proposte. Questi prompt coprono l'intero ciclo: dalla ricerca pre-call alla chiusura, dal follow-up post-demo all'analisi delle trattative vinte e perse.</p></div>
       <div class="prompt-grid" id="grid-vendite"></div>
     </div>
     <div class="dept-section" id="section-finance">
-      <div class="dept-header"><h2>💰 Finance</h2><p>Il Finance non è solo numeri: è comunicazione verso il management, analisi a supporto delle decisioni e trasparenza verso il CdA. Questi prompt aiutano a trasformare dati grezzi in messaggi chiari, a strutturare analisi ROI rigorose e a preparare report finanziari che vengono effettivamente letti.</p></div>
+      <div class="dept-header"><h2>Finance</h2><p>Il Finance non è solo numeri: è comunicazione verso il management, analisi a supporto delle decisioni e trasparenza verso il CdA. Questi prompt aiutano a trasformare dati grezzi in messaggi chiari, a strutturare analisi ROI rigorose e a preparare report finanziari che vengono effettivamente letti.</p></div>
       <div class="prompt-grid" id="grid-finance"></div>
     </div>
     <div class="dept-section" id="section-hr">
-      <div class="dept-header"><h2>👥 HR</h2><p>L'HR genera una quantità enorme di documenti ad alto impatto ma spesso ripetitivi: job description, guide per i colloqui, piani di onboarding, policy, feedback. Questi prompt accelerano la produzione di quei documenti mantenendo coerenza, qualità e un tono umano.</p></div>
+      <div class="dept-header"><h2>HR</h2><p>L'HR genera una quantità enorme di documenti ad alto impatto ma spesso ripetitivi: job description, guide per i colloqui, piani di onboarding, policy, feedback. Questi prompt accelerano la produzione di quei documenti mantenendo coerenza, qualità e un tono umano.</p></div>
       <div class="prompt-grid" id="grid-hr"></div>
     </div>
     <div class="dept-section" id="section-it">
-      <div class="dept-header"><h2>🖥️ IT</h2><p>L'IT fatica spesso a comunicare con il business: incidenti da documentare, progetti di digitalizzazione da far approvare, fornitori da valutare. Questi prompt aiutano a produrre documentazione tecnica leggibile, post-mortem costruttivi e proposte di investimento convincenti per il management.</p></div>
+      <div class="dept-header"><h2>IT</h2><p>L'IT fatica spesso a comunicare con il business: incidenti da documentare, progetti di digitalizzazione da far approvare, fornitori da valutare. Questi prompt aiutano a produrre documentazione tecnica leggibile, post-mortem costruttivi e proposte di investimento convincenti per il management.</p></div>
       <div class="prompt-grid" id="grid-it"></div>
     </div>
     <div class="dept-section" id="section-marketing">
-      <div class="dept-header"><h2>📣 Marketing</h2><p>Il marketing produce continuamente documenti che richiedono chiarezza, creatività e orientamento ai dati: brief, analisi competitive, piani editoriali, copy, report. Questi prompt strutturano il lavoro creativo riducendo i cicli di revisione e il tempo speso su attività a basso valore.</p></div>
+      <div class="dept-header"><h2>Marketing</h2><p>Il marketing produce continuamente documenti che richiedono chiarezza, creatività e orientamento ai dati: brief, analisi competitive, piani editoriali, copy, report. Questi prompt strutturano il lavoro creativo riducendo i cicli di revisione e il tempo speso su attività a basso valore.</p></div>
       <div class="prompt-grid" id="grid-marketing"></div>
     </div>
     <div class="dept-section" id="section-operations">
-      <div class="dept-header"><h2>⚙️ Operations</h2><p>Operations significa gestire complessità: processi inefficienti, progetti con scadenze, fornitori da contrattualizzare, cambiamenti da comunicare. Questi prompt aiutano a strutturare il pensiero operativo e a produrre output chiari e condivisibili con il team e il management.</p></div>
+      <div class="dept-header"><h2>Operations</h2><p>Operations significa gestire complessità: processi inefficienti, progetti con scadenze, fornitori da contrattualizzare, cambiamenti da comunicare. Questi prompt aiutano a strutturare il pensiero operativo e a produrre output chiari e condivisibili con il team e il management.</p></div>
       <div class="prompt-grid" id="grid-operations"></div>
     </div>
     <div class="dept-section" id="section-executive">
-      <div class="dept-header"><h2>🎯 Executive</h2><p>I leader aziendali comunicano spesso e su più fronti: CdA, all-hands, stakeholder, potenziali partner. Questi prompt supportano la preparazione di comunicazioni strategiche ad alto impatto — dalla presentazione trimestrale alla lettera annuale agli investitori — riducendo il tempo dedicato alla scrittura.</p></div>
+      <div class="dept-header"><h2>Executive</h2><p>I leader aziendali comunicano spesso e su più fronti: CdA, all-hands, stakeholder, potenziali partner. Questi prompt supportano la preparazione di comunicazioni strategiche ad alto impatto — dalla presentazione trimestrale alla lettera annuale agli investitori — riducendo il tempo dedicato alla scrittura.</p></div>
       <div class="prompt-grid" id="grid-executive"></div>
     </div>
     <div class="dept-section" id="section-legal">
-      <div class="dept-header"><h2>⚖️ Legal</h2><p>Il Legal è spesso un collo di bottiglia per contratti, policy e risposte formali. Questi prompt aiutano a produrre una prima analisi rapida dei documenti ricevuti e bozze strutturate di quelli da emettere, liberando tempo per il lavoro legale ad alto valore. Ogni output va sempre validato da un professionista.</p></div>
+      <div class="dept-header"><h2>Legal</h2><p>Il Legal è spesso un collo di bottiglia per contratti, policy e risposte formali. Questi prompt aiutano a produrre una prima analisi rapida dei documenti ricevuti e bozze strutturate di quelli da emettere, liberando tempo per il lavoro legale ad alto valore. Ogni output va sempre validato da un professionista.</p></div>
       <div class="prompt-grid" id="grid-legal"></div>
     </div>
 
@@ -384,7 +386,7 @@ function renderGrids(){
     const g=document.getElementById('grid-'+d);
     if(g) g.innerHTML=PROMPTS.filter(p=>p.dept===d).map(buildCard).join('');
   });
-  const labels={vendite:'📈 Vendite',finance:'💰 Finance',hr:'👥 HR',it:'🖥️ IT',marketing:'📣 Marketing',operations:'⚙️ Operations',executive:'🎯 Executive',legal:'⚖️ Legal'};
+  const labels={vendite:'Vendite',finance:'Finance',hr:'HR',it:'IT',marketing:'Marketing',operations:'Operations',executive:'Executive',legal:'Legal'};
   document.getElementById('all-cards').innerHTML=depts.map(d=>{
     const cards=PROMPTS.filter(p=>p.dept===d).map(buildCard).join('');
     return `<div class="dept-separator" data-dept-sep="${d}">${labels[d]}</div><div class="prompt-grid" id="all-grid-${d}">${cards}</div>`;

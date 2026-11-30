@@ -1,0 +1,105 @@
+/* Rifinitura BBT ispirata a unslop di Damir Sokolovsky, CC BY 4.0.
+   https://github.com/heydamir/unslop — struttura e contenuti restano quelli del sito. */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #101722;
+  --bg2: #182231;
+  --bg3: #202e41;
+  --border: #354359;
+  --text: #edf2f8;
+  --text-muted: #abb8ca;
+  --muted: #abb8ca;
+  --accent: #2563eb;
+  --accent2: #1749b8;
+  --bbt-ink: #8ab4ff;
+  --bbt-selection: #263e61;
+  color-scheme: dark;
+  accent-color: var(--accent);
+}
+:root.light {
+  --bg: #f3f6fa;
+  --bg2: #fff;
+  --bg3: #eaf0f7;
+  --border: #dbe2ec;
+  --text: #111827;
+  --text-muted: #536074;
+  --muted: #536074;
+  --accent: #2563eb;
+  --accent2: #1749b8;
+  --bbt-ink: #1749b8;
+  --bbt-selection: #e7efff;
+  color-scheme: light;
+}
+body { font-family: Manrope, system-ui, sans-serif; }
+button, input, select, textarea { font-family: inherit; }
+::selection { background: var(--bbt-selection); color: var(--text); }
+:root .hero h1, :root.light .hero h1 {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--text);
+  font-weight: 600;
+}
+.feat-title, .card-title, .page-title { font-weight: 600; }
+:root :is(.stat-n, .stat-num, .fstat-n),
+:root.light :is(.stat-n, .stat-num, .fstat-n) { color: var(--bbt-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+:root :is(.eyebrow, .feat-kicker, .sidebar-label, .starters-label, .filter-label, .dept-separator, .step-num, .plabel, .path-label),
+:root.light :is(.eyebrow, .feat-kicker, .sidebar-label, .starters-label, .filter-label, .dept-separator, .step-num, .plabel, .path-label) {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text-muted);
+}
+/* I nomi delle funzioni bastano alla navigazione; le icone SVG delle azioni restano. */
+.dept-icon, .guide-icon, .card-icon { display: none; }
+.copy-btn svg, .starter-copy svg, .theme-btn svg, .search-icon { width: 16px; height: 16px; stroke-width: 1.5; }
+:root :is(.compat-badge, .size-badge, .ai-badge, .slash-badge, .cocv-badge, .hbadge, .cmd-tag, .tag, .chip),
+:root.light :is(.compat-badge, .size-badge, .ai-badge, .slash-badge, .cocv-badge, .hbadge, .cmd-tag, .tag, .chip) {
+  color: var(--text-muted);
+  background: var(--bg3);
+  border-color: var(--border);
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+}
+:root :is(.dept-btn, .act-btn, .chip).active,
+:root.light :is(.dept-btn, .act-btn, .chip).active {
+  background: var(--bbt-selection);
+  color: var(--bbt-ink);
+  border-color: var(--bbt-ink);
+}
+:root :is(.starter-text, .cmd-name), :root.light :is(.starter-text, .cmd-name) { color: var(--bbt-ink); }
+:root .starter-item, :root.light .starter-item { background: var(--bg3); border-color: var(--border); }
+:root .theme-btn:hover, :root.light .theme-btn:hover { color: var(--bbt-ink); border-color: var(--bbt-ink); }
+.bar { background: var(--border); height: 1px; }
+.bar-featured, .pline.on { background: var(--bbt-ink); }
+.card:hover, .card-featured:hover { transform: none; border-color: var(--bbt-ink); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--bbt-ink);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .card-featured, .copy-btn, .chip, .starter-item { transition: none; }
+}
+@media (max-width: 768px) {
+  .ai-article .header { flex-wrap: wrap; gap: 12px; padding: 12px 16px; position: static; }
+  .ai-article .hbrand, .ai-article .header > div:last-child { min-width: 0; flex-wrap: wrap; gap: 8px; }
+  .ai-article .theme-btn { width: 44px; height: 44px; }
+  .ai-article :is(.cards-2, .cards-3) { grid-template-columns: minmax(0, 1fr); }
+  .ai-article :is(.tools-grid, .grid) { grid-template-columns: minmax(0, 1fr); padding-inline: 16px; }
+  .ai-article .dcard { grid-template-columns: minmax(0, 1fr); }
+  .ai-article .dright { min-width: 0; text-align: left; }
+  .ai-article .dtool { white-space: normal; overflow-wrap: break-word; }
+  :is(.ai-directory, .ai-playbook) .header { flex-wrap: wrap; gap: 12px; padding: 16px; position: static; }
+  :is(.ai-directory, .ai-playbook) .brand { min-width: 0; flex-wrap: wrap; gap: 8px; }
+  :is(.ai-directory, .ai-playbook) .brand-sub { display: none; }
+  :is(.ai-directory, .ai-playbook) .theme-btn { width: 44px; height: 44px; }
+  :is(.ai-directory, .ai-playbook) .hero { padding-inline: 16px; }
+  :is(.ai-directory, .ai-playbook) .section { padding-inline: 16px; }
+  :is(.ai-directory, .ai-playbook) .cards { grid-template-columns: minmax(0, 1fr); }
+  :is(.ai-directory, .ai-playbook) .card-featured { padding: 24px; }
+  :is(.ai-directory, .ai-playbook) .feat-top { flex-wrap: wrap; }
+  :is(.ai-directory, .ai-playbook) .card-desc { font-size: 16px; line-height: 1.6; }
+  :is(.ai-directory, .ai-playbook) .stat-l { font-size: 14px; }
+}
